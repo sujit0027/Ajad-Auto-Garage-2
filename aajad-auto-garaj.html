@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aajad Auto Garaj – आजाद ऑटो गैरेज</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #181818;
+    --border: #222;
+    --red: #e02020;
+    --red-dark: #b01818;
+    --white: #f5f5f5;
+    --muted: #888;
+    --gold: #f5a623;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 22px;
+    letter-spacing: 2px; color: var(--white);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--red); color: var(--white);
+    padding: 10px 24px; font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: background .2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: flex-end;
+    padding: 0 48px 80px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a 40%, #1a0a0a 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1400&q=80') center/cover no-repeat;
+    opacity: 0.18;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  .hero-tag::before { content: ''; width: 30px; height: 2px; background: var(--red); }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(64px, 9vw, 110px);
+    line-height: .95; text-transform: uppercase; letter-spacing: -1px;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero p {
+    margin-top: 24px; font-size: 15px; font-weight: 300;
+    color: #aaa; line-height: 1.7; max-width: 460px;
+  }
+  .hero-btns { display: flex; gap: 16px; margin-top: 36px; }
+  .btn-primary {
+    background: var(--red); color: #fff;
+    padding: 14px 30px; font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: background .2s;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 30px; font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid #444; text-decoration: none; transition: border-color .2s;
+  }
+  .btn-outline:hover { border-color: var(--white); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; gap: 24px; z-index: 2;
+    border-left: 1px solid #333; padding-left: 32px;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 36px; color: var(--red); line-height: 1;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* SECTION COMMONS */
+  section { padding: 80px 48px; }
+  .section-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(32px, 5vw, 52px);
+    text-transform: uppercase; letter-spacing: -0.5px; line-height: 1;
+  }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .section-desc { max-width: 380px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 0 48px; }
+
+  /* REPAIR CENTER */
+  #services { background: var(--dark); }
+  .repair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .repair-card {
+    position: relative; overflow: hidden; cursor: pointer;
+    aspect-ratio: 4/3;
+  }
+  .repair-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(.5) saturate(.7);
+    transition: filter .4s, transform .4s;
+  }
+  .repair-card:hover img { filter: brightness(.7) saturate(1); transform: scale(1.04); }
+  .repair-card-body {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px 28px;
+    background: linear-gradient(transparent, rgba(0,0,0,.85));
+  }
+  .repair-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .repair-card p { font-size: 12px; color: #aaa; margin-top: 6px; line-height: 1.5; }
+  .repair-card .view-link {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--red);
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    text-decoration: none;
+  }
+  .repair-card .view-link::after { content: '→'; }
+
+  /* PRICING */
+  #pricing { background: var(--black); }
+  #pricing .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #pricing .section-head p { font-size: 13px; color: var(--muted); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .pricing-block {
+    background: var(--card);
+    padding: 36px 40px;
+    border: 1px solid var(--border);
+  }
+  .pricing-block h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pricing-block h4 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .service-name { color: #ccc; }
+  .price-row .service-price { color: var(--muted); font-size: 12px; }
+  .pricing-cta { text-align: center; margin-top: 48px; }
+  .pricing-cta p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+  /* ABOUT */
+  #about {
+    background: var(--dark);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0;
+  }
+  .about-img {
+    position: relative; min-height: 480px; overflow: hidden;
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.6) saturate(.8); }
+  .about-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent, var(--dark));
+  }
+  .about-content {
+    padding: 80px 64px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .about-content h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 900;
+    text-transform: uppercase; line-height: 1; margin-bottom: 24px;
+  }
+  .about-content p { font-size: 14px; color: #aaa; line-height: 1.8; margin-bottom: 16px; }
+  .about-metrics { display: flex; gap: 40px; margin-top: 36px; }
+  .metric .num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px; font-weight: 900; color: var(--white); line-height: 1;
+  }
+  .metric .num span { color: var(--red); }
+  .metric .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  /* FAQ */
+  #faq { background: var(--black); }
+  .faq-list { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--border); overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; background: none; border: none; color: var(--white);
+    font-family: 'Barlow', sans-serif; font-size: 15px; font-weight: 500;
+    text-align: left; padding: 22px 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color .2s;
+  }
+  .faq-q:hover { color: var(--red); }
+  .faq-q .chevron {
+    font-size: 20px; color: var(--red); transition: transform .3s; flex-shrink: 0;
+  }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .35s ease;
+    font-size: 13px; color: var(--muted); line-height: 1.7;
+    padding-right: 40px;
+  }
+  .faq-a.open { max-height: 200px; padding-bottom: 20px; }
+  .faq-q.open .chevron { transform: rotate(45deg); }
+
+  /* KNOWLEDGE */
+  #blog { background: var(--dark); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .blog-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+  .blog-card img { width: 100%; height: 180px; object-fit: cover; filter: brightness(.7); transition: filter .3s; }
+  .blog-card:hover img { filter: brightness(.9); }
+  .blog-card-body { padding: 24px; }
+  .blog-tag { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+  .blog-card h4 { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 10px; }
+  .blog-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--black); padding: 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .contact-form-side { padding: 80px 64px; }
+  .contact-form-side h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 900;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .contact-form-side > p { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--white); font-family: 'Barlow', sans-serif; font-size: 14px;
+    padding: 12px 16px; outline: none; transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--red); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--card); }
+  .contact-info-side {
+    background: var(--card); padding: 80px 64px;
+    border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 40px;
+  }
+  .info-block h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--red); margin-bottom: 12px;
+  }
+  .info-block p { font-size: 14px; color: #ccc; line-height: 1.7; }
+  .info-block a { color: #ccc; text-decoration: none; }
+  .info-block a:hover { color: var(--red); }
+  .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--muted); }
+  .hours-row .time { color: var(--white); }
+  .stars { color: var(--gold); font-size: 20px; margin-bottom: 8px; }
+  .rating-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 52px; font-weight: 900; color: var(--white); line-height: 1;
+  }
+  .rating-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* FOOTER */
+  footer {
+    background: #080808; padding: 24px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  footer p { font-size: 12px; color: var(--muted); }
+  footer .foot-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  footer .foot-logo span { color: var(--red); }
+
+  /* WHATSAPP FLOAT */
+  .wa-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    background: #25d366; width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,.4);
+    text-decoration: none; transition: transform .2s;
+  }
+  .wa-btn:hover { transform: scale(1.1); }
+  .wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    hr.divider { margin: 0 20px; }
+    .hero { padding: 0 20px 60px; min-height: 85vh; }
+    .hero-stats { display: none; }
+    .repair-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; }
+    .about-img { min-height: 240px; }
+    .about-content { padding: 48px 20px; }
+    .blog-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-form-side, .contact-info-side { padding: 48px 20px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* Additional Responsive Improvements */
+  @media (max-width: 1024px) {
+    .hero h1 { font-size: clamp(48px, 8vw, 80px); }
+    .repair-grid { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-metrics { gap: 24px; }
+    .metric .num { font-size: 36px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .logo { font-size: 18px; }
+    .nav-cta { padding: 8px 16px; font-size: 11px; }
+
+    .hero { 
+      padding: 80px 20px 60px; 
+      min-height: auto; 
+      padding-top: 100px;
+    }
+    .hero h1 { font-size: clamp(40px, 12vw, 64px); }
+    .hero p { font-size: 14px; max-width: 100%; }
+    .hero-btns { flex-direction: column; gap: 12px; }
+    .hero-btns a { text-align: center; }
+    .hero-stats { display: none; }
+
+    section { padding: 48px 20px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .section-desc { max-width: 100%; }
+
+    .repair-grid { grid-template-columns: 1fr; }
+    .repair-card { aspect-ratio: 16/10; }
+
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-block { padding: 28px 24px; }
+
+    #about { grid-template-columns: 1fr; }
+    .about-img { min-height: 280px; order: 2; }
+    .about-content { padding: 48px 20px; order: 1; }
+    .about-content h2 { font-size: clamp(32px, 8vw, 48px); }
+    .about-metrics { flex-wrap: wrap; gap: 24px; }
+
+    .blog-grid { grid-template-columns: 1fr; }
+
+    #contact { grid-template-columns: 1fr; }
+    .contact-form-side { padding: 48px 20px; }
+    .contact-info-side { padding: 48px 20px; border-left: none; border-top: 1px solid var(--border); }
+    .form-row { grid-template-columns: 1fr; }
+
+    .faq-q { font-size: 14px; padding: 18px 0; }
+    .faq-a { font-size: 13px; }
+
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 20px; }
+
+    .wa-btn { width: 48px; height: 48px; bottom: 20px; right: 20px; }
+    .wa-btn svg { width: 24px; height: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding-top: 90px; }
+    .hero h1 { font-size: clamp(36px, 14vw, 52px); letter-spacing: 0; }
+    .hero-tag { font-size: 10px; letter-spacing: 2px; }
+    .btn-primary, .btn-outline { padding: 12px 24px; font-size: 11px; }
+    .section-title { font-size: clamp(28px, 8vw, 40px); }
+    .repair-card h3 { font-size: 18px; }
+    .pricing-block h4 { font-size: 16px; }
+    .price-row { font-size: 12px; }
+    .about-content h2 { font-size: clamp(28px, 8vw, 40px); }
+    .metric .num { font-size: 32px; }
+    .contact-form-side h2 { font-size: clamp(28px, 8vw, 40px); }
+    .rating-num { font-size: 40px; }
+  }
+
+  /* Touch-friendly improvements */
+  @media (hover: none) {
+    .repair-card:hover img { filter: brightness(.5) saturate(.7); transform: none; }
+    .blog-card:hover img { filter: brightness(.7); }
+    .btn-primary:hover { background: var(--red); }
+    .btn-outline:hover { border-color: #444; }
+    .nav-cta:hover { background: var(--red); }
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .repair-card img, .blog-card img { transition: none; }
+    .faq-a { transition: none; }
+    .faq-q .chevron { transition: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aajad<span>Auto</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Mechanic · Nandaur, Mahdewa</div>
+    <h1>SERVICE.<br>REPAIR.<br><span class="red">RESTORE.</span></h1>
+    <p>Professional automotive workshop in Bansi Road, Nandaur, Mahdewa, Uttar Pradesh. Brakes, electricals, diagnostics, oil changes, suspension & more — all under one roof.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book Appointment</a>
+      <a href="#pricing" class="btn-outline">View Pricing</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">5.0</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div>
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Reviews</div>
+    </div>
+    <div>
+      <div class="stat-num">Open</div>
+      <div class="stat-label">Until 8 PM</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES / REPAIR CENTER -->
+<section id="services">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">What We Do</div>
+      <div class="section-title">Repair Center</div>
+    </div>
+    <p class="section-desc">Professional solutions for every vehicle. From daily drivers to commercial transport, we treat every car with the care it deserves.</p>
+  </div>
+  <div class="repair-grid">
+    <div class="repair-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Electrical & Engine">
+      <div class="repair-card-body">
+        <h3>Electrical & Engine</h3>
+        <p>Diagnostics, electrical faults, vehicle engine check, air & cabin filter replacement, oil change, battery service.</p>
+        <a href="#pricing" class="view-link">View Pricing</a>
+      </div>
+    </div>
+    <div class="repair-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&q=80" alt="Brakes & Suspension">
+      <div class="repair-card-body">
+        <h3>Brakes & Suspension</h3>
+        <p>Brake service & repair, brake pads, steering & suspension repair, tyres — precision work for your safety.</p>
+        <a href="#pricing" class="view-link">View Pricing</a>
+      </div>
+    </div>
+    <div class="repair-card">
+      <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80" alt="Full Service">
+      <div class="repair-card-body">
+        <h3>Full Vehicle Service</h3>
+        <p>Comprehensive multi-point inspections and complete servicing so your vehicle runs at its best.</p>
+        <a href="#contact" class="view-link">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Transparent Rates</div>
+      <div class="section-title">Pricing</div>
+      <p>Estimated prices — final cost depends on vehicle model & scope of work. Contact us for a free quote.</p>
+    </div>
+  </div>
+  <div class="pricing-grid">
+
+    <div class="pricing-block">
+      <h4><span class="dot"></span>Maintenance Service</h4>
+      <div class="price-row"><span class="service-name">Oil & filter change</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Air & cabin filter replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Battery check & replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Coolant change</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Spark plugs (per item)</span><span class="service-price">Call for price</span></div>
+    </div>
+
+    <div class="pricing-block">
+      <h4><span class="dot"></span>Brake System</h4>
+      <div class="price-row"><span class="service-name">Brake pads replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Rear pads replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Front discs & pads</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Rear discs & pads</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Brake service & repair</span><span class="service-price">Call for price</span></div>
+    </div>
+
+    <div class="pricing-block">
+      <h4><span class="dot"></span>Suspension & Steering</h4>
+      <div class="price-row"><span class="service-name">Steering & suspension repair</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Shock absorber replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Tyres (fitting per tyre)</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Ball joint replacement</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Bushing replacement (per side)</span><span class="service-price">Call for price</span></div>
+    </div>
+
+    <div class="pricing-block">
+      <h4><span class="dot"></span>Diagnostics & Electrical</h4>
+      <div class="price-row"><span class="service-name">Vehicle engine diagnostic</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Computer diagnostics</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Electrical fault finding</span><span class="service-price">Call for price</span></div>
+      <div class="price-row"><span class="service-name">Service light reset</span><span class="service-price">Call for price</span></div>
+    </div>
+
+  </div>
+  <div class="pricing-cta">
+    <p>Don't see your service listed? Call us — we provide free estimates.</p>
+    <a href="#contact" class="btn-primary">Request a Quote</a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80" alt="Workshop">
+    <div class="about-img-overlay"></div>
+  </div>
+  <div class="about-content">
+    <div class="section-tag">Our Story</div>
+    <h2>Passion in<br>Our Blood</h2>
+    <p>Aajad Auto Garaj was built on a simple belief: every vehicle deserves honest, skilled care. Located in Nandaur, Mahdewa on Bansi Road, we have become the trusted mechanic of choice for the community.</p>
+    <p>From routine oil changes to complex electrical faults and suspension work, our team brings expertise and genuine dedication to every job — big or small.</p>
+    <div class="about-metrics">
+      <div class="metric">
+        <div class="num">5.0<span>★</span></div>
+        <div class="label">Google Rating</div>
+      </div>
+      <div class="metric">
+        <div class="num">100<span>%</span></div>
+        <div class="label">Pure Passion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Help</div>
+      <div class="section-title">Frequently Asked Questions</div>
+    </div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How much does an oil change cost?
+        <span class="chevron">+</span>
+      </button>
+      <div class="faq-a">Oil change pricing depends on the vehicle model and oil grade. Contact us directly for an accurate quote — we'll always give you a fair price before starting any work.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do you offer a warranty on repairs?
+        <span class="chevron">+</span>
+      </button>
+      <div class="faq-a">Yes, we stand behind our work. Ask our team about the warranty terms for your specific repair when you bring your vehicle in.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What are your opening hours?
+        <span class="chevron">+</span>
+      </button>
+      <div class="faq-a">We are currently open and close at 8 PM. Please note that hours may vary on public holidays such as Eid al-Adha. Call ahead to confirm on holidays.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I get a free repair quote?
+        <span class="chevron">+</span>
+      </button>
+      <div class="faq-a">Absolutely. Bring your vehicle in or contact us via WhatsApp and we'll assess the issue and provide a no-obligation estimate at no cost.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Do you repair every type of car?
+        <span class="chevron">+</span>
+      </button>
+      <div class="faq-a">We service most makes and models including hatchbacks, sedans, SUVs, and light commercial vehicles. Contact us with your vehicle details and we'll confirm availability.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- KNOWLEDGE & TIPS -->
+<section id="blog">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">Knowledge & Tips</div>
+      <div class="section-title">Car Care Advice</div>
+    </div>
+    <p class="section-desc">Practical automotive advice from Aajad Auto Garaj mechanics. Learn how to take better care of your car.</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjSalbWQDXdeTcC7hbVAuc1-B1rKaB7JMFJ2N47-z2fw&s=10"
+      alt="Oil Change">
+      <div class="blog-card-body">
+        <div class="blog-tag">Maintenance</div>
+        <h4>How much does an oil change cost? 2025 Guide</h4>
+        <p>Depending on oil type and your vehicle model, costs can vary. Classic mineral oils are typically most affordable — we always advise the right grade for your engine.</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Brake Pads">
+      <div class="blog-card-body">
+        <div class="blog-tag">Safety</div>
+        <h4>How often should you replace brake pads?</h4>
+        <p>Brake pads should be inspected every 20,000–50,000 km. Squealing or a soft pedal? Bring it in — we check brakes at no charge with any service.</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=600&q=80" alt="Diagnostics">
+      <div class="blog-card-body">
+        <div class="blog-tag">Diagnostics</div>
+        <h4>5 signs your brakes need replacement</h4>
+        <p>Vibration, squealing, pulling to one side, a spongy pedal, or a warning light — any one of these means your brakes need a professional look immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-form-side">
+    <div class="section-tag">Get In Touch</div>
+    <h2>Book a Service</h2>
+    <p>Fill out the form and we'll reply within a few business hours.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Rahul Singh">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 00000 00000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Service Required</label>
+      <select>
+        <option value="">Select a service</option>
+        <option>Oil Change</option>
+        <option>Brake Service & Repair</option>
+        <option>Electrical Fault</option>
+        <option>Vehicle Engine Diagnostic</option>
+        <option>Air & Cabin Filter Replacement</option>
+        <option>Steering & Suspension Repair</option>
+        <option>Battery Replacement</option>
+        <option>Tyres</option>
+        <option>Other / General Service</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Describe your vehicle issue or any additional details..."></textarea>
+    </div>
+    <a href="#" class="btn-primary" style="display:inline-block;margin-top:8px;">Send Message</a>
+  </div>
+  <div class="contact-info-side">
+    <div class="info-block">
+      <div class="stars">★★★★★</div>
+      <div class="rating-num">5.0</div>
+      <div class="rating-sub">Based on 4 Google Reviews</div>
+    </div>
+    <div class="info-block">
+      <h4>Workshop Address</h4>
+      <p>Bansi Road, Nandaur<br>Mahdewa, Uttar Pradesh 272199</p>
+    </div>
+    <div class="info-block">
+      <h4>Opening Hours</h4>
+      <div class="hours-row"><span class="day">Monday – Saturday</span><span class="time">Open · Closes 8 PM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time">Call to confirm</span></div>
+      <div class="hours-row"><span class="day">Public Holidays</span><span class="time">Hours may vary</span></div>
+    </div>
+    <div class="info-block">
+      <h4>Contact</h4>
+      <p>
+        <a href="https://wa.me/91XXXXXXXXXX">WhatsApp us</a><br>
+        Available via Google Maps listing
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Aajad<span>Auto</span> Garaj</div>
+  <p>आजाद ऑटो गैरेज · Nandaur, Mahdewa, UP 272199</p>
+  <p style="font-size:11px;">© 2025 Aajad Auto Garaj. All rights reserved.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-btn" href="https://wa.me/91XXXXXXXXXX" target="_blank" title="WhatsApp Us">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.pageYOffset;
+    sections.forEach(s => {
+      if (scrollY >= s.offsetTop - 80) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.style.color = '');
+        const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+        if (link) link.style.color = '#f5f5f5';
+      }
+    });
+  });
+</script>
+</body>
+</html>
